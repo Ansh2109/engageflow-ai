@@ -81,23 +81,23 @@ export async function POST(request: Request) {
 
     const accessToken = decryptToken(connection.encrypted_access_token);
 
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-    const verifyToken = process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN;
-    if (!siteUrl || !verifyToken) {
-      return NextResponse.json({ error: "CONFIG_MISSING" }, { status: 500 });
+    if (!account.instagram_business_id) {
+      return NextResponse.json({ error: "MISSING_INSTAGRAM_ACCOUNT_ID" }, { status: 400 });
     }
 
-    await sendMetaRequest(accessToken, "me/subscribed_apps", {
-      callback_url: `${siteUrl}/api/webhooks/instagram`,
-      verify_token: verifyToken,
-      fields: "comments",
-      object: "instagram",
-    });
+    await sendMetaRequest(
+      accessToken,
+      `${account.instagram_business_id}/subscribed_apps`,
+      { subscribed_fields: "comments" },
+    );
 
     return NextResponse.json({ ok: true, subscribed: true });
   } catch (error) {
     console.error("[Instagram Subscribe Error]", error);
-    return NextResponse.json({ error: "INTERNAL_ERROR" }, { status: 500 });
+    return NextResponse.json(
+      { error: error instanceof Error ? "META_SUBSCRIPTION_FAILED" : "INTERNAL_ERROR" },
+      { status: 502 },
+    );
   }
 }
 
