@@ -103,6 +103,60 @@ export async function disconnectInstagramAccount(formData: FormData) {
   redirect("/instagram?status=disconnected");
 }
 
+export async function subscribeInstagramWebhooks(formData: FormData) {
+  const ownerId = await getOwnerId();
+  const accountId = formData.get("accountId");
+  if (typeof accountId !== "string" || !UUID_PATTERN.test(accountId)) {
+    redirect("/instagram?status=webhook_failed");
+  }
+
+  const admin = createAdminClient();
+  const { data: account, error: accountError } = await admin
+    .from("instagram_accounts")
+    .select("id, unified_connection_id, connection_id")
+    .eq("id", accountId)
+    .eq("owner_id", ownerId)
+    .maybeSingle();
+  if (accountError || !account) redirect("/instagram?status=webhook_failed");
+
+  const table = account.unified_connection_id
+    ? "instagram_unified_login_connections"
+    : "instagram_business_connections";
+  const connectionId = account.unified_connection_id ?? account.connection_id;
+  if (!connectionId) redirect("/instagram?status=webhook_failed");
+
+  const { data: connection, error: connectionError } = await admin
+    .from(table)
+    .select("encrypted_access_token")
+    .eq("id", connectionId)
+    .eq("owner_id", ownerId)
+    .maybeSingle();
+  if (connectionError || !connection?.encrypted_access_token) {
+    redirect("/instagram?status=webhook_failed");
+  }
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const verifyToken = process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN;
+  if (!siteUrl || !verifyToken) redirect("/instagram?status=webhook_failed");
+
+  const response = await fetch(
+    `https://graph.facebook.com/${process.env.META_API_VERSION ?? "v27.0"}/me/subscribed_apps`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        access_token: decryptToken(connection.encrypted_access_token),
+        callback_url: `${siteUrl}/api/webhooks/instagram`,
+        verify_token: verifyToken,
+        fields: "comments",
+        object: "instagram",
+      }),
+    },
+  );
+  if (!response.ok) redirect("/instagram?status=webhook_failed");
+  redirect("/instagram?status=webhook_subscribed");
+}
+
 export async function refreshInstagramConnection(formData: FormData) {
   const ownerId = await getOwnerId();
   const connectionId = formData.get("connectionId");

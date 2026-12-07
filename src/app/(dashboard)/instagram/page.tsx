@@ -14,6 +14,7 @@ import {
   disconnectInstagramAccount,
   reconnectUnifiedLoginConnection,
   refreshInstagramConnection,
+  subscribeInstagramWebhooks,
 } from "./actions";
 import { InstagramAccountData } from "./instagram-account-data";
 import {
@@ -238,6 +239,15 @@ export default async function InstagramPage({
                 >
                   <Unplug className="h-4 w-4" />
                   Disconnect
+                </button>
+              </form>
+              <form action={subscribeInstagramWebhooks}>
+                <input type="hidden" name="accountId" value={account.id} />
+                <button
+                  type="submit"
+                  className="inline-flex h-9 items-center justify-center rounded-lg border border-primary/40 px-3 text-sm font-medium hover:bg-muted"
+                >
+                  Subscribe to comment webhooks
                 </button>
               </form>
             </article>
