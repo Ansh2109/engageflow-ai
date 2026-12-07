@@ -2,19 +2,20 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { parseCommentEvent } from "../src/lib/instagram/event-processor.ts";
 import { matchAutomations } from "../src/lib/instagram/keyword-match.ts";
-import type { MatchType } from "../src/types/database.ts";
 
 describe("instagram-event-processor", () => {
   it("parseCommentEvent extracts the matching fields from a comment change", () => {
     const payload = {
       entry: {
         id: "17841405793187218",
-        field: "comments",
-        value: {
-          media: { id: "17841405793187218", caption: null, user_id: "6210140159532478748" },
-          from: { id: "2096432800899088236", username: "rzkhan23" },
-          text: "THIS IS A COMMENT RN",
-          created_time: "1615234103",
+        change: {
+          field: "comments",
+          value: {
+            media: { id: "17841405793187218", caption: null, user_id: "6210140159532478748" },
+            from: { id: "2096432800899088236", username: "rzkhan23" },
+            text: "THIS IS A COMMENT RN",
+            created_time: "1615234103",
+          },
         },
       },
     };
@@ -31,11 +32,13 @@ describe("instagram-event-processor", () => {
     const payload = {
       entry: {
         id: "17841405793187218",
-        field: "comments",
-        value: {
-          media: { id: "17841405793187218", caption: null },
-          text: "",
-          from: { id: "2096432800899088236" },
+        change: {
+          field: "comments",
+          value: {
+            media: { id: "17841405793187218", caption: null },
+            text: "",
+            from: { id: "2096432800899088236" },
+          },
         },
       },
     };

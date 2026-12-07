@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/internal/instagram-events",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/internal/execute-automations",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}

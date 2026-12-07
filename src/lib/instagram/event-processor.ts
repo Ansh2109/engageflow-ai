@@ -1,7 +1,5 @@
 import { matchAutomations } from "./keyword-match.ts";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { ConnectionStatus, Database, Json, MatchType, ProcessingOutcome, ProcessingStatus } from "../../types/database.ts";
-import { createAdminClient } from "../supabase/server.ts";
+import type { ConnectionStatus, Json, MatchType, ProcessingOutcome, ProcessingStatus } from "../../types/database.ts";
 
 export {
   createInstagramEventRepository,
@@ -74,9 +72,17 @@ export function parseCommentEvent(payload: unknown): {
   if (!entry || typeof entry !== "object") return null;
 
   const entryObj = entry as Record<string, unknown>;
-  if (entryObj.field !== "comments") return null;
+  // Webhook ingestion stores a canonical `entry.change` object. Accept the
+  // legacy direct shape as well so safely persisted historical test/replay
+  // payloads remain processable during the migration.
+  const change = entryObj.change;
+  const changeObj =
+    change && typeof change === "object"
+      ? (change as Record<string, unknown>)
+      : entryObj;
+  if (changeObj.field !== "comments") return null;
 
-  const value = entryObj.value;
+  const value = changeObj.value;
   if (!value || typeof value !== "object") return null;
 
   const valueObj = value as Record<string, unknown>;

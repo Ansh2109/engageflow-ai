@@ -65,7 +65,24 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET() {
+export async function GET(request?: Request) {
+  const expected = process.env.CRON_SECRET;
+  const provided = request ? bearerSecret(request) : null;
+  if (expected && expected.length >= MIN_SECRET_LENGTH && provided && constantTimeEqual(provided, expected)) {
+    try {
+      const repository = createInstagramEventRepository();
+      const processor = createInstagramEventProcessor({
+        repository,
+        batchSize: DEFAULT_BATCH_SIZE,
+        leaseSeconds: DEFAULT_LEASE_SECONDS,
+      });
+      return json({ ok: true, summary: await processor.process() });
+    } catch {
+      console.error("[Instagram Events] Scheduled processing pass failed.");
+      return json({ error: "PROCESSING_UNAVAILABLE" }, 503);
+    }
+  }
+
   return new Response(JSON.stringify({ error: "METHOD_NOT_ALLOWED" }), {
     status: 405,
     headers: {

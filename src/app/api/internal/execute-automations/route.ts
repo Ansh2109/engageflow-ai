@@ -38,6 +38,19 @@ function constantTimeEqual(left: string, right: string): boolean {
   return l.length === r.length && timingSafeEqual(l, r);
 }
 
-export async function GET() {
+export async function GET(request?: Request) {
+  const expected = process.env.CRON_SECRET;
+  const header = request?.headers.get("authorization");
+  const match = /^Bearer (.+)$/i.exec(header ?? "");
+  const provided = match ? match[1] : null;
+  if (expected && expected.length >= 32 && provided && constantTimeEqual(provided, expected)) {
+    try {
+      const result = await executeMatchedEvents();
+      return json({ ok: true, ...result });
+    } catch {
+      return json({ error: "EXECUTION_UNAVAILABLE" }, 503);
+    }
+  }
+
   return json({ error: "METHOD_NOT_ALLOWED" }, 405);
 }

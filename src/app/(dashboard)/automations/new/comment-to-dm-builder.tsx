@@ -848,12 +848,12 @@ export function CommentToDmBuilder({
               )}
             </section>
 
-            <div className="rounded-xl border border-amber-200/10 bg-amber-200/[0.06] p-3 text-xs leading-relaxed text-amber-100/80">
-              <div className="mb-1 flex items-center gap-2 font-semibold text-amber-100">
+            <div className="rounded-xl border border-emerald-200/10 bg-emerald-200/[0.06] p-3 text-xs leading-relaxed text-emerald-100/80">
+              <div className="mb-1 flex items-center gap-2 font-semibold text-emerald-100">
                 <Sparkles className="h-3.5 w-3.5" />
-                Not connected to automation backend
+                Automation backend connected
               </div>
-              Saved drafts are stored for editing only. They are never activated or executed.
+              Drafts are saved to Supabase. Activation remains protected until webhook and dry-run execution checks pass.
             </div>
           </div>
         </aside>

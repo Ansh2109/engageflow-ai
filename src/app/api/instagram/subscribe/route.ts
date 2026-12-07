@@ -2,6 +2,14 @@ import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { decryptToken } from "@/lib/crypto";
 import { NextResponse } from "next/server";
 
+type EncryptedTokenRow = { encrypted_access_token: string };
+
+function accountIdFromBody(body: unknown): string | null {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const accountId = (body as Record<string, unknown>).accountId;
+  return typeof accountId === "string" && accountId.length > 0 ? accountId : null;
+}
+
 async function sendMetaRequest(accessToken: string, path: string, bodyParams: Record<string, string>) {
   const url = new URL(`https://graph.facebook.com/v27.0/${path}`);
   url.searchParams.set("access_token", accessToken);
@@ -25,14 +33,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
     }
 
-    let body: any = {};
+    let body: unknown;
     try {
       body = await request.json();
     } catch {
       return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 });
     }
 
-    const { accountId } = body;
+    const accountId = accountIdFromBody(body);
     if (!accountId) {
       return NextResponse.json({ error: "MISSING_ACCOUNT_ID" }, { status: 400 });
     }
@@ -50,7 +58,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "ACCOUNT_NOT_FOUND" }, { status: 404 });
     }
 
-    let connection: any = null;
+    let connection: EncryptedTokenRow | null = null;
     if (account.unified_connection_id) {
       const { data } = await admin
         .from("instagram_unified_login_connections")
