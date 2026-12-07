@@ -10,6 +10,7 @@ import {
   Play,
   Plus,
   RotateCcw,
+  ShieldCheck,
   Trash2,
   Zap,
 } from "lucide-react";
@@ -94,6 +95,7 @@ export function AutomationList() {
   } | null>(null);
   const [transitioningId, setTransitioningId] = useState<string | null>(null);
   const [transitionError, setTransitionError] = useState<string | null>(null);
+  const [validatingId, setValidatingId] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [historyId, setHistoryId] = useState<string | null>(null);
   const [history, setHistory] = useState<AutomationLifecycleHistory | null>(null);
@@ -276,6 +278,32 @@ export function AutomationList() {
     }
   };
 
+  const validateMedia = async (id: string) => {
+    setValidatingId(id);
+    setError(null);
+    setSuccess(null);
+    try {
+      const response = await fetch(`/api/automations/${id}/media-validation`, {
+        method: "POST",
+      });
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        setError(
+          body.error === "media_not_found"
+            ? "The selected Reel could not be verified. Re-select the Reel and save the draft."
+            : "Reel verification failed. Please try again."
+        );
+        return;
+      }
+      setSuccess("Reel verified. You can now activate this automation.");
+      await refreshReadiness();
+    } catch {
+      setError("Reel verification service could not be reached.");
+    } finally {
+      setValidatingId(null);
+    }
+  };
+
   const toggleHistory = async (id: string) => {
     if (historyId === id) {
       setHistoryId(null);
@@ -435,6 +463,21 @@ export function AutomationList() {
                         <Pencil className="h-4 w-4" />
                         Edit
                       </Link>
+                    )}
+                    {isDraft && (
+                      <button
+                        type="button"
+                        disabled={validatingId !== null}
+                        onClick={() => void validateMedia(automation.id)}
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {validatingId === automation.id ? (
+                          <LoaderCircle className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <ShieldCheck className="h-4 w-4" />
+                        )}
+                        Verify Reel
+                      </button>
                     )}
                     {isDraft &&
                       (pendingDeleteId === automation.id ? (
