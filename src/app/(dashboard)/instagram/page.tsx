@@ -14,9 +14,9 @@ import {
   disconnectInstagramAccount,
   reconnectUnifiedLoginConnection,
   refreshInstagramConnection,
-  subscribeInstagramWebhooks,
 } from "./actions";
 import { InstagramAccountData } from "./instagram-account-data";
+import { SubscribeWebhooksButton } from "./SubscribeWebhooksButton";
 import {
   isTokenExpired,
   isTokenRefreshDue,
@@ -65,6 +65,13 @@ const statusMessages: Record<string, { text: string; success?: boolean }> = {
   },
   oauth_failed: {
     text: "Instagram could not be connected. Check the configuration and try again.",
+  },
+  webhook_subscribed: {
+    text: "Instagram comment webhooks subscribed successfully.",
+    success: true,
+  },
+  webhook_failed: {
+    text: "Meta could not subscribe this account. Check the Meta permissions and webhook settings.",
   },
 };
 
@@ -241,15 +248,7 @@ export default async function InstagramPage({
                   Disconnect
                 </button>
               </form>
-              <form action={subscribeInstagramWebhooks}>
-                <input type="hidden" name="accountId" value={account.id} />
-                <button
-                  type="submit"
-                  className="inline-flex h-9 items-center justify-center rounded-lg border border-primary/40 px-3 text-sm font-medium hover:bg-muted"
-                >
-                  Subscribe to comment webhooks
-                </button>
-              </form>
+              <SubscribeWebhooksButton accountId={account.id} />
             </article>
           ))}
         </section>
