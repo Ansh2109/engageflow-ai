@@ -45,3 +45,4 @@ supabase/.temp/
 tmp-load.*
 tmp-route-resolve.*
 .pgpass
+.dyad/

@@ -544,6 +544,34 @@ export async function replyToInstagramComment(
   return { id: payload.id };
 }
 
+/** Sends the one-time private reply associated with an Instagram comment. */
+export async function sendPrivateReplyToInstagramComment(
+  config: MetaConfig,
+  accessToken: string,
+  commentId: string,
+  message: string
+): Promise<{ id: string }> {
+  const normalizedMessage = message.trim();
+  if (
+    !isValidMetaId(commentId) ||
+    normalizedMessage.length === 0 ||
+    [...normalizedMessage].length > 1000
+  ) {
+    throw new MetaApiError("meta_private_reply_invalid");
+  }
+
+  const payload = asRecord(
+    await requestJson(config, `${commentId}/private_replies`, accessToken, {
+      method: "POST",
+      params: { message: normalizedMessage },
+    })
+  );
+  if (!payload || !isValidMetaId(payload.id)) {
+    throw new MetaApiError("meta_post_outcome_unknown");
+  }
+  return { id: payload.id };
+}
+
 function tokenExpiry(expiresAt: unknown): string | null {
   if (expiresAt === 0) return null;
   if (
