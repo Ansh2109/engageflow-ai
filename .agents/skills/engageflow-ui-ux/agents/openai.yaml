@@ -1,0 +1,4 @@
+interface:
+  display_name: "EngageFlow UI/UX"
+  short_description: "Refine EngageFlow's UI without changing product behavior"
+  default_prompt: "Improve the EngageFlow UI/UX while preserving every existing route, server action, API call, and automation safeguard."

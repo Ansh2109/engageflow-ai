@@ -56,18 +56,19 @@ export default async function ActivityPage() {
     <div className="flex flex-col gap-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold">Activity Logs</h1>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Observability</p>
+        <h1 className="text-3xl font-bold tracking-tight">Activity Logs</h1>
+        <p className="text-sm text-muted-foreground mt-1.5">
           A record of every webhook event received and automation execution
         </p>
       </div>
 
       {/* Table shell */}
-      <div className="bg-card border border-border rounded-xl overflow-hidden">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-border bg-muted/50">
+              <tr className="border-b border-border bg-muted/70">
                 <th className="text-left px-4 py-3 font-medium text-muted-foreground">
                   Time
                 </th>
@@ -108,7 +109,7 @@ export default async function ActivityPage() {
                 entries.map((entry) => (
                   <tr
                     key={entry.id}
-                    className="border-b border-border last:border-0"
+                    className="border-b border-border last:border-0 transition-colors hover:bg-muted/40"
                   >
                     <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
                       {new Date(entry.created_at).toLocaleString()}

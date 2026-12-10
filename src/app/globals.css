@@ -14,37 +14,37 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  /* EngageFlow brand: indigo-500 */
-  --primary: oklch(0.585 0.233 277.117);
+  /* EngageFlow brand: dependable indigo for automation operations */
+  --primary: oklch(0.51 0.22 276);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.965 0.006 270);
+  --secondary-foreground: oklch(0.23 0.018 270);
+  --muted: oklch(0.965 0.006 270);
+  --muted-foreground: oklch(0.51 0.018 270);
+  --accent: oklch(0.945 0.018 276);
+  --accent-foreground: oklch(0.29 0.09 276);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: #ffffff;
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
+  --border: oklch(0.9 0.008 270);
+  --input: oklch(0.86 0.012 270);
+  --ring: oklch(0.61 0.19 276);
+  --radius: 0.75rem;
   --sidebar-width: 240px;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.985 0.004 270);
+  --foreground: oklch(0.2 0.02 270);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.2 0.032 270);
+  --sidebar-foreground: oklch(0.95 0.01 270);
+  --sidebar-primary: oklch(0.68 0.17 276);
+  --sidebar-primary-foreground: oklch(0.18 0.028 270);
+  --sidebar-accent: oklch(0.27 0.04 270);
+  --sidebar-accent-foreground: oklch(0.99 0.003 270);
+  --sidebar-border: oklch(0.34 0.035 270);
+  --sidebar-ring: oklch(0.67 0.17 276);
 }
 
 @theme inline {
@@ -119,6 +119,16 @@
 
 body {
   font-family: var(--font-geist-sans), Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 .dark {

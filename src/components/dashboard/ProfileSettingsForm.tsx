@@ -43,7 +43,7 @@ export function ProfileSettingsForm({
           type="text"
           defaultValue={initialFullName}
           placeholder="Your name"
-          className="border border-input rounded-lg px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-ring"
+          className="border border-input rounded-lg px-3 py-2.5 text-sm bg-background transition-shadow focus:outline-none focus:ring-2 focus:ring-ring"
         />
       </div>
 
@@ -56,7 +56,7 @@ export function ProfileSettingsForm({
           type="email"
           disabled
           value={email}
-          className="border border-input rounded-lg px-3 py-2 text-sm bg-muted text-muted-foreground cursor-not-allowed"
+          className="border border-input rounded-lg px-3 py-2.5 text-sm bg-muted text-muted-foreground cursor-not-allowed"
         />
         <p className="text-xs text-muted-foreground">
           Email address changes must be requested through account security.
@@ -66,7 +66,7 @@ export function ProfileSettingsForm({
       <button
         type="submit"
         disabled={isPending}
-        className="self-start inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-2 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+        className="self-start inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95 disabled:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         {isPending ? (
           <>

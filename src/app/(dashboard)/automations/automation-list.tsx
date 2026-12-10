@@ -337,21 +337,22 @@ export function AutomationList() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold">Automations</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Automation center</p>
+          <h1 className="text-3xl font-bold tracking-tight">Automations</h1>
+          <p className="mt-1.5 text-sm text-muted-foreground">
             Manage your Instagram automation drafts.
           </p>
         </div>
         <Link
           href="/automations/new"
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Plus className="h-4 w-4" />
           New automation
         </Link>
       </div>
 
-      <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-900 dark:text-amber-100">
+      <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm leading-6 text-amber-900 dark:text-amber-100">
         {executionReadyForAll
           ? "Readiness checks pass for the displayed automations. An Active status alone does not confirm that any message was delivered."
           : "Activation and resume are blocked until the server verifies the connected account, permissions, configuration, webhook, processor, message service, retry policy, and idempotency safeguards. Pausing an existing active status remains available."}
@@ -384,8 +385,8 @@ export function AutomationList() {
           Loading automations...
         </div>
       ) : automations.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card px-4 py-20 text-center">
-          <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-muted">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-20 text-center shadow-sm">
+          <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
             <Zap className="h-7 w-7 text-muted-foreground" />
           </div>
           <h2 className="mb-2 text-lg font-semibold">No automations yet</h2>
@@ -394,14 +395,14 @@ export function AutomationList() {
           </p>
           <Link
             href="/automations/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             Create draft
           </Link>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="divide-y divide-border">
             {automations.map((automation) => {
               const isDraft = automation.status === "DRAFT";
